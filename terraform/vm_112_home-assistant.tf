@@ -56,10 +56,13 @@ resource "proxmox_virtual_environment_vm" "home-assistant" {
   boot_order = ["scsi0"]
 
   lifecycle {
+    prevent_destroy = true
+
     ignore_changes = [
       started,
       hostpci,
       usb,
+      disk[0].file_id,
     ]
   }
 }

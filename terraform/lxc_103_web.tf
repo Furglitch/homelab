@@ -40,8 +40,13 @@ resource "proxmox_lxc" "web" {
   }
 
   lifecycle {
+    prevent_destroy = true
+
     ignore_changes = [
       ostemplate,
+      password,
+      ssh_public_keys,
+      rootfs[0].storage,
     ]
   }
 }

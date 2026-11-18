@@ -28,7 +28,7 @@ resource "proxmox_lxc" "download" {
 
   rootfs {
     storage = var.storage_container
-    size    = "16G"
+    size    = "32G"
   }
 
   network {
@@ -40,8 +40,13 @@ resource "proxmox_lxc" "download" {
   }
 
   lifecycle {
+    prevent_destroy = true
+
     ignore_changes = [
       ostemplate,
+      password,
+      ssh_public_keys,
+      rootfs[0].storage,
     ]
   }
 }
