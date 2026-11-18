@@ -40,6 +40,7 @@ services:
             - {{ files.docker.data }}/calagopus/wings/containers:/var/lib/docker/containers
             - {{ files.docker.data }}/calagopus/wings/etc:/etc/calagopus-wings
             - {{ files.docker.config }}/calagopus/wings/config.yml:/config.yml
+            - /mnt/store:/data/calagopus
             - /tmp/calagopus-wings:/tmp/calagopus-wings
             # -- Heavy -- #
             - {{ files.docker.data }}/calagopus/heavy/binaries:/app/binaries

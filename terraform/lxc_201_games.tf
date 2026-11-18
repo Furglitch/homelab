@@ -30,6 +30,14 @@ resource "proxmox_lxc" "gaming" {
     volume  = "/share/truenas/media"
   }
 
+  mountpoint {
+    key     = "1"
+    slot    = 1
+    mp      = "/mnt/store"
+    storage = "store"
+    size    = "896G"
+  }
+
   features {
     fuse    = true
     nesting = true
@@ -48,6 +56,10 @@ resource "proxmox_lxc" "gaming" {
   lifecycle {
     ignore_changes = [
       ostemplate,
+      password,
+      ssh_public_keys,
+      rootfs[0].storage,
+      mountpoint[0],
     ]
   }
 }
