@@ -23,10 +23,10 @@ proxmox/
     ├── pve_images.tf           # ISO / LXC template downloads
     ├── credentials.tfvars.example
     ├── lxc_101_media.tf        # Media stack (Plex, *arr, ...)
-    ├── lxc_102_games.tf        # Games (Calagopus, RomM)
     ├── lxc_103_web.tf          # Web / reverse proxy / SaaS
     ├── lxc_105_download.tf     # VPN + download clients
     ├── lxc_120_monitor.tf      # Monitoring
+    ├── lxc_201_games.tf        # Games (Calagopus, RomM)
     ├── vm_111_truenas.tf       # TrueNAS SCALE (SATA passthrough)
     └── vm_112_homeassistant.tf # Home Assistant OS
 ```
@@ -38,12 +38,12 @@ proxmox/
 | ID  | Name           | Type | vCPU | RAM   | Disk  | Purpose |
 |-----|----------------|------|------|-------|-------|---------|
 | 101 | `media`        | LXC  | 4    | 8 GB  | 16 GB | Plex, Navidrome, Seerr, Sonarr, Radarr, Lidarr, Bazarr, Prowlarr, Recyclarr, Kometa, Tautulli |
-| 102 | `gaming`       | LXC  | 12   | 32 GB | 64 GB | Calagopus, RomM |
 | 103 | `web`          | LXC  | 2    | 4 GB  | 8 GB  | Nginx Proxy Manager, VaultWarden, ProtonMail Bridge |
 | 105 | `download`     | LXC  | 4    | 4 GB  | 16 GB | QBitTorrent, SABnzbd, Gluetun, Deunhealth |
 | 111 | `truenas`      | VM   | 4    | 8 GB  | 32 GB | TrueNAS SCALE — Nextcloud, Immich |
 | 112 | `home-assistant` | VM | 2    | 4 GB  | 16 GB | Home Assistant OS |
 | 120 | `monitor`      | LXC  | 2    | 2 GB  | 8 GB  | Glance, WhatsUpDocker, Dozzle, Homelable, Apprise |
+| 201 | `gaming`       | LXC  | 12   | 32 GB | 64 GB | Calagopus, RomM |
 
 All LXC containers are **unprivileged** and run Docker (`nesting`, `keyctl`, `fuse`, and `ext4;nfs;cifs` mounts enabled).
 

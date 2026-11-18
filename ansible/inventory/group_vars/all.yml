@@ -12,13 +12,13 @@ timezone: America/Chicago
 #   community: true
 
 ip:
-  media:    10.0.1.101
-  games:    10.0.1.102
-  web:      10.0.1.103
-  download: 10.0.1.105
-  truenas:  10.0.1.111
-  ha:       10.0.1.112
-  monitor:  10.0.1.120
+  media:    10.0.XXX.XXX
+  web:      10.0.XXX.XXX
+  download: 10.0.XXX.XXX
+  truenas:  10.0.XXX.XXX
+  ha:       10.0.XXX.XXX
+  monitor:  10.0.XXX.XXX
+  games:    10.0.XXX.XXX
 domain:
   primary: !vault |
           $ANSIBLE_VAULT;1.1;AES256
