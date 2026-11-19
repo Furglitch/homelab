@@ -96,6 +96,8 @@ services:
             SCREENSCRAPER_USER: {{ tokens.romm.screenscraper.user }}
             SCREENSCRAPER_PASSWORD: {{ tokens.romm.screenscraper.pass }}
             RETROACHIEVEMENTS_API_KEY: {{ tokens.romm.retroachievements }}
+            IGDB_CLIENT_ID: {{ tokens.romm.igdb.id }}
+            IGDB_CLIENT_SECRET: {{ tokens.romm.igdb.secret }}
             STEAMGRIDDB_API_KEY: {{ tokens.romm.steamgriddb }}
         volumes: 
             - {{ files.docker.config }}/romm/config:/romm/config
