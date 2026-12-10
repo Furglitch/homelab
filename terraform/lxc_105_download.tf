@@ -28,7 +28,7 @@ resource "proxmox_lxc" "download" {
 
   rootfs {
     storage = var.storage_container
-    size    = "32G"
+    size    = "128G"
   }
 
   network {
