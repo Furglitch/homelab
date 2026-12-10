@@ -18,7 +18,7 @@ services:
         container_name: deunhealth
         build: .
         environment:
-            - HEALTH_SERVER_ADDRESS=127.0.0.1:9999
+            - HEALTH_SERVER_ADDRESS=127.0.XXX.XXX:9999
             - LOG_LEVEL=debug
 
     gluetun:
@@ -37,7 +37,7 @@ services:
             WIREGUARD_PRIVATE_KEY: {{ tokens.gluetun.key }}
             SERVER_COUNTRIES: {{ tokens.gluetun.countries }}
             BLOCK_MALICIOUS: {{ tokens.gluetun.block_malicious }}
-            DNS_ADDRESS: 1.1.1.1
+            DNS_ADDRESS: 1.1.XXX.XXX
         volumes:
             - {{ files.docker.config }}/gluetun:/config
         ports:
@@ -49,7 +49,7 @@ services:
     qbittorrent:
         <<: [*default-service]
         image: lscr.io/linuxserver/qbittorrent:latest
-        container_name: qbittorent
+        container_name: qbittorrent
         network_mode: "service:gluetun"
         labels:
             - "deunhealth.restart.on.unhealthy=false"
