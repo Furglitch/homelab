@@ -1,0 +1,15 @@
+---
+tailscale:
+  hostname: tailscale
+  # Subnets to make reachable over the tailnet.
+  advertise_routes:
+    - 10.0.XXX.XXX/24
+  advertise_exit_node: true
+  # Keep the LAN's own DNS on this box rather than MagicDNS.
+  accept_dns: false
+  # Reusable or one-off auth key from https://login.tailscale.com/admin/settings/keys
+  # Vault it with:
+  #   ansible-vault encrypt_string --name 'auth_key' 'tskey-auth-...'
+  # Left empty, the role installs and configures Tailscale but you log in
+  # once by hand with `tailscale up` on the container.
+  auth_key: ""

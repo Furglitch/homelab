@@ -1,7 +1,8 @@
 ---
 # Full-site orchestration.
 # Applies baseline to every host, Docker to the LXC group, and the
-# per-host service role to each LXC. VMs (truenas, home-assistant)
+# per-host service role to each LXC. The network group (tailscale) gets
+# baseline + its own role, but no Docker. VMs (truenas, home-assistant)
 # currently only receive baseline.
 #
 # Usage:
@@ -50,3 +51,9 @@
   gather_facts: true
   roles:
     - 120_monitor
+
+- name: Tailscale subnet router + exit node
+  hosts: tailscale
+  gather_facts: true
+  roles:
+    - 121_tailscale

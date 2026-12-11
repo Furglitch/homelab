@@ -1,0 +1,13 @@
+---
+# Tailscale LXC (10.0.XXX.XXX): subnet router for the LAN + exit node.
+# No Docker on this host.
+#
+# Usage:
+#   ansible-playbook playbooks/tailscale.yml
+
+- name: Configure tailscale host
+  hosts: tailscale
+  gather_facts: true
+  roles:
+    - baseline
+    - 121_tailscale

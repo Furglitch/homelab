@@ -26,6 +26,7 @@ proxmox/
     ├── lxc_103_web.tf          # Web / reverse proxy / SaaS
     ├── lxc_105_download.tf     # VPN + download clients
     ├── lxc_120_monitor.tf      # Monitoring
+    ├── lxc_121_tailscale.tf    # Tailscale subnet router + exit node
     ├── lxc_201_games.tf        # Games (Calagopus, RomM)
     ├── vm_111_truenas.tf       # TrueNAS SCALE (SATA passthrough)
     └── vm_112_homeassistant.tf # Home Assistant OS
@@ -43,9 +44,10 @@ proxmox/
 | 111 | `truenas`      | VM   | 4    | 8 GB  | 32 GB | TrueNAS SCALE — Nextcloud, Immich |
 | 112 | `home-assistant` | VM | 2    | 4 GB  | 16 GB | Home Assistant OS |
 | 120 | `monitor`      | LXC  | 2    | 2 GB  | 8 GB  | Glance, WhatsUpDocker, Dozzle, Homelable, Apprise |
+| 121 | `tailscale`    | LXC  | 1    | 512 MB | 4 GB | Tailscale subnet router (`10.0.XXX.XXX/24`) + exit node. No Docker; bpg provider for `/dev/net/tun` passthrough |
 | 201 | `gaming`       | LXC  | 12   | 32 GB | 64 GB | Calagopus, RomM |
 
-All LXC containers are **unprivileged** and run Docker (`nesting`, `keyctl`, `fuse`, and `ext4;nfs;cifs` mounts enabled).
+All LXC containers are **unprivileged** and, except `tailscale`, run Docker (`nesting`, `keyctl`, `fuse`, and `ext4;nfs;cifs` mounts enabled).
 
 ---
 

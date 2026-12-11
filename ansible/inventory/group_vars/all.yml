@@ -18,6 +18,7 @@ ip:
   truenas:  10.0.XXX.XXX
   ha:       10.0.XXX.XXX
   monitor:  10.0.XXX.XXX
+  tailscale: 10.0.XXX.XXX
   games:    10.0.XXX.XXX
 domain:
   primary: !vault |
